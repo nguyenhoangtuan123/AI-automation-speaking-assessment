@@ -1,0 +1,257 @@
+{
+  "updatedAt": "2026-11-30T02:24:58.093Z",
+  "createdAt": "2026-11-27T14:10:38.087Z",
+  "id": "lw6eRgDicSPMsAz4",
+  "name": "My workflow",
+  "description": null,
+  "active": false,
+  "isArchived": false,
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me",
+      "typeVersion": 1,
+      "position": [
+        768,
+        0
+      ],
+      "id": "2083a91d-8c40-457b-8be5-feed760b12fc",
+      "placeholder": true
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "order",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        -304,
+        -112
+      ],
+      "id": "707e9b9d-c6b7-4e1c-a0d0-5448f5122e04",
+      "name": "Webhook",
+      "webhookId": "fa018063-6b00-4e8c-ac39-afdc95c74654"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b3695781-c4c3-4363-9dd7-5fce45354bc9",
+              "name": "body.order_id",
+              "value": "={{ $json.body.order_id }}",
+              "type": "string"
+            },
+            {
+              "id": "882fc4c6-e897-465d-9ca1-c731e6142162",
+              "name": "body.customer",
+              "value": "={{ $json.body.customer }}",
+              "type": "string"
+            },
+            {
+              "id": "c9ccf94e-9610-4244-97fe-64888447ec87",
+              "name": "total",
+              "value": "={{ $json.body.price * $json.body.quantity  }}",
+              "type": "number"
+            },
+            {
+              "id": "cb647d78-5ab4-4404-8d66-d3a9f4c3e47e",
+              "name": "discount",
+              "value": "={{ $json.body.price * \n$json.body.quantity * 0.1 }}",
+              "type": "number"
+            },
+            {
+              "id": "57b11678-65f2-4346-beef-f7483f821189",
+              "name": "final_price",
+              "value": "={{ $json.body.price *  $json.body.quantity * 0.9 }}",
+              "type": "string"
+            },
+            {
+              "id": "f9a0980a-1f18-4ab8-b469-7e772f05e30a",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        144,
+        -208
+      ],
+      "id": "d2d088c7-d198-49c8-8803-70d9942c047d",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "0dfa2cb9-df2f-4f45-95a7-85ecd9c259c2",
+              "leftValue": "={{ $json.body.price * $json.body.quantity }}",
+              "rightValue": 20000000,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -112,
+        -112
+      ],
+      "id": "88fe7eda-a091-48dc-b5b8-942be84a69e2",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "b3695781-c4c3-4363-9dd7-5fce45354bc9",
+              "name": "body.order_id",
+              "value": "={{ $json.body.order_id }}",
+              "type": "string"
+            },
+            {
+              "id": "882fc4c6-e897-465d-9ca1-c731e6142162",
+              "name": "body.customer",
+              "value": "={{ $json.body.customer }}",
+              "type": "string"
+            },
+            {
+              "id": "c9ccf94e-9610-4244-97fe-64888447ec87",
+              "name": "total",
+              "value": "={{ $json.body.price * $json.body.quantity  }}",
+              "type": "number"
+            },
+            {
+              "id": "1fd2733e-1a14-4378-985c-2d2d14571a93",
+              "name": "discount",
+              "value": "0",
+              "type": "number"
+            },
+            {
+              "id": "de51a0d4-b9b6-4e9f-8e9b-9a354208fa38",
+              "name": "final_price",
+              "value": "={{ $json.body.price * $json.body.quantity  }}",
+              "type": "number"
+            },
+            {
+              "id": "ddc25768-e96c-48b9-a559-f4084eb962ce",
+              "name": "status",
+              "value": "success",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        144,
+        0
+      ],
+      "id": "752ee125-b41c-4d75-bea9-48bdd8c8e3fc",
+      "name": "Edit Fields1"
+    }
+  ],
+  "connections": {
+    "Replace Me": {
+      "main": [
+        []
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        []
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "staticData": null,
+  "meta": null,
+  "nodeGroups": [],
+  "pinData": {},
+  "versionId": "fee5dcc9-c493-4b1e-a16e-243c0cb7f7c7",
+  "activeVersionId": null,
+  "versionCounter": 319,
+  "triggerCount": 0,
+  "sourceWorkflowId": null,
+  "tags": [],
+  "shared": [
+    {
+      "updatedAt": "2026-11-27T14:10:38.090Z",
+      "createdAt": "2026-11-27T14:10:38.090Z",
+      "role": "workflow:owner",
+      "workflowId": "lw6eRgDicSPMsAz4",
+      "projectId": "WGV1ejz2oG2M0ylL",
+      "project": {
+        "updatedAt": "2026-11-27T14:01:04.943Z",
+        "createdAt": "2026-11-27T13:59:09.145Z",
+        "id": "WGV1ejz2oG2M0ylL",
+        "name": "Tuan Nguyen <todoroki463@gmail.com>",
+        "type": "personal",
+        "icon": null,
+        "description": null,
+        "customTelemetryTags": [],
+        "creatorId": "b570c328-2dfd-4b13-8261-a6c1dfaef1b0"
+      }
+    }
+  ],
+  "versionMetadata": {
+    "name": null,
+    "description": null
+  }
+}

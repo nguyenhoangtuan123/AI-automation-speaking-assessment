@@ -1,0 +1,10 @@
+# Bí mật
+.env
+*.pem
+*service-account*.json
+
+# File bài nói tạm của học sinh
+files/
+
+# Python
+__pycache__/
